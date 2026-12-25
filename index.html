@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HD Editings — Graphic design and video editing portfolio.">
+<title>HD Editings — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e10600;--black:#101010;--muted:#777;--paper:#f5f5f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--black);font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(245,245,243,.92);backdrop-filter:blur(14px);border-bottom:1px solid #ddd}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 23px 'Space Grotesk';letter-spacing:-1.4px}.brand b{color:var(--red)}
+nav{display:flex;gap:27px;font-size:13px;font-weight:600}nav a:hover{color:var(--red)}
+.menu{display:none;background:none;border:0;font-size:24px}
+.hero{padding:105px 0 95px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ddd;border-radius:50%;right:-170px;top:30px;box-shadow:0 0 0 55px #f0f0ee,0 0 0 110px #f2f2f0;z-index:-1}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font:700 clamp(48px,8vw,94px)/.98 'Space Grotesk';letter-spacing:-6px;margin:22px 0;max-width:850px}h1 span{color:var(--red)}
+.hero p{font-size:17px;line-height:1.7;color:#626262;max-width:550px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{padding:14px 21px;border:1px solid var(--black);font-size:12px;font-weight:700;letter-spacing:.5px;display:inline-flex;align-items:center;gap:10px}.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn:hover{transform:translateY(-2px)}
+.meta{display:flex;gap:38px;margin-top:75px;padding-top:22px;border-top:1px solid #ddd;max-width:650px}.meta strong{display:block;font:600 21px 'Space Grotesk'}.meta small{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+section{padding:80px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.section-head h2{font:700 clamp(32px,5vw,52px) 'Space Grotesk';letter-spacing:-2.5px;margin:8px 0 0}.section-head p{color:var(--muted);font-size:13px;max-width:300px;line-height:1.6}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 28px}.filter{border:1px solid #d5d5d2;background:transparent;padding:10px 15px;font:600 11px 'DM Sans';cursor:pointer}.filter.active,.filter:hover{background:var(--black);color:#fff;border-color:var(--black)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{background:#e8e8e5;min-height:250px;position:relative;overflow:hidden;cursor:pointer}.project img{width:100%;height:100%;min-height:250px;object-fit:cover;display:block;transition:transform .4s}.project:hover img{transform:scale(1.04)}.project .placeholder{height:290px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(145deg,#202020,#3c3c3c);color:white}.placeholder span{font:700 26px 'Space Grotesk';letter-spacing:-1px}.project-info{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 15px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:white}.project-info small{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#ffb3b0}.project-info strong{display:block;font:600 16px 'Space Grotesk';margin-top:5px}
+.services{background:var(--black);color:white}.services .section-head p{color:#aaa}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #444;border-left:1px solid #444}.service{padding:25px 20px;min-height:190px;border-right:1px solid #444;border-bottom:1px solid #444}.service .num{color:#ff4b45;font-size:11px}.service h3{font:600 20px 'Space Grotesk';margin:34px 0 8px}.service p{font-size:12px;line-height:1.6;color:#aaa}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-copy{font:500 27px/1.35 'Space Grotesk';letter-spacing:-1px}.about-copy span{color:var(--red)}.about-note{color:var(--muted);font-size:14px;line-height:1.8}
+.contact{background:#e9e9e6}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font:700 clamp(38px,6vw,65px)/1 'Space Grotesk';letter-spacing:-3px;margin:10px 0}.contact p{color:#666}
+footer{background:var(--black);color:white;padding:25px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aaa}.foot b{color:white}
+.empty{grid-column:1/-1;padding:55px 20px;text-align:center;color:#777;border:1px dashed #bbb;font-size:13px}
+@media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:22px 4%;flex-direction:column;border-bottom:1px solid #ddd}.menu{display:block}.gallery{grid-template-columns:repeat(2,1fr)}.service-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:20px}.hero{padding:75px 0}.meta{gap:20px}}
+@media(max-width:520px){h1{letter-spacing:-3px}.gallery{grid-template-columns:1fr}.project,.project img{min-height:280px}.section-head,.contact-inner{align-items:flex-start;flex-direction:column}.meta{margin-top:48px}.service{min-height:160px;padding:18px}.service h3{font-size:17px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">HD <b>EDITINGS.</b></a><nav id="nav"><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><button class="menu" id="menu" aria-label="Open menu">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Independent creative studio · Sri Lanka</div><h1>DESIGN THAT<br>MAKES YOU <span>STAND OUT.</span></h1><p>Graphic design and video editing for brands, creators and businesses. Bold visuals, clear communication and details that make every project count.</p><div class="actions"><a class="btn primary" href="#work">EXPLORE MY WORK ↗</a><a class="btn" href="#contact">LET’S WORK TOGETHER</a></div><div class="meta"><div><strong>04</strong><small>Creative categories</small></div><div><strong>HD</strong><small>Design & editing</small></div><div><strong>24/7</strong><small>Online portfolio</small></div></div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Selected projects</div><h2>THE WORK.</h2></div><p>A collection of creative work across social media, education, video and digital content.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all">ALL WORK</button><button class="filter" data-filter="facebook">FB POSTS</button><button class="filter" data-filter="tute">TUTE COVERS</button><button class="filter" data-filter="video">VIDEO EDITING</button><button class="filter" data-filter="youtube">YOUTUBE THUMBNAILS</button></div><div class="gallery" id="gallery"><div class="empty">Your projects will appear here. Add your first designs through the admin uploader.</div></div></div></section>
+<section class="services" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What I create</div><h2>MY SERVICES.</h2></div><p>Creative solutions made to help your content look professional and memorable.</p></div><div class="service-grid">
+<div class="service"><div class="num">01 / SOCIAL</div><h3>Facebook Posts</h3><p>Promotional creatives, campaigns and branded social media content.</p></div>
+<div class="service"><div class="num">02 / EDUCATION</div><h3>Tute Cover Pages</h3><p>Eye-catching covers and educational publication layouts.</p></div>
+<div class="service"><div class="num">03 / MOTION</div><h3>Video Editing</h3><p>Reels, promotional videos and engaging short-form edits.</p></div>
+<div class="service"><div class="num">04 / YOUTUBE</div><h3>YouTube Thumbnails</h3><p>Bold, clickable thumbnail designs that communicate instantly.</p></div>
+</div></div></section>
+<section id="about"><div class="wrap about-grid"><div><div class="eyebrow">A little about me</div><div class="about-copy">I turn ideas into <span>visual experiences</span> that help people and brands get noticed.</div></div><div class="about-note">Welcome to HD Editings. This portfolio is where I share selected graphic design and video editing projects. Browse by category to explore the work, and get in touch when you’re ready to create something together.</div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">Have a project in mind?</div><h2>LET’S CREATE<br>SOMETHING GREAT.</h2><p>Tell me what you’re working on. Let’s bring your idea to life.</p></div><a class="btn primary" id="contactBtn" href="mailto:hello@hdeditings.com">GET IN TOUCH ↗</a></div></section>
+</main><footer><div class="wrap foot"><span>© <span id="year"></span> <b>HD EDITINGS.</b> All rights reserved.</span><span>DESIGNED WITH PURPOSE.</span></div></footer>
+<script>
+const defaultProjects=[];
+const saved=()=>{try{return JSON.parse(localStorage.getItem('hdProjects')||'[]')}catch(e){return []}};
+function render(filter='all'){const items=saved().filter(x=>filter==='all'||x.category===filter);const g=document.getElementById('gallery');if(!items.length){g.innerHTML='<div class="empty">No projects in this category yet. New work will appear here when uploaded.</div>';return;}g.innerHTML=items.map((p,i)=>`<article class="project"><img src="${p.image}" alt="${esc(p.title)}" loading="lazy"><div class="project-info"><small>${label(p.category)}</small><strong>${esc(p.title)}</strong></div></article>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function label(c){return ({facebook:'Facebook post',tute:'Tute cover page',video:'Video editing',youtube:'YouTube thumbnail'})[c]||'Project'}
+document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('button[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});
+document.getElementById('menu').onclick=()=>{let n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex'};
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script></body></html>
