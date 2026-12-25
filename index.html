@@ -28,13 +28,26 @@ section{padding:80px 0}.section-head{display:flex;align-items:end;justify-conten
 .contact{background:#e9e9e6}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font:700 clamp(38px,6vw,65px)/1 'Space Grotesk';letter-spacing:-3px;margin:10px 0}.contact p{color:#666}
 footer{background:var(--black);color:white;padding:25px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aaa}.foot b{color:white}
 .empty{grid-column:1/-1;padding:55px 20px;text-align:center;color:#777;border:1px dashed #bbb;font-size:13px}
+
+/* Automatic monthly seasonal layer */
+.season-tag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 12px;border:1px solid var(--season-accent,#e10600);color:var(--season-accent,#e10600);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,.62)}
+.season-dot{width:7px;height:7px;border-radius:50%;background:var(--season-accent,#e10600);box-shadow:0 0 0 4px color-mix(in srgb,var(--season-accent,#e10600) 14%,transparent)}
+.season-layer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.season-particle{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);color:var(--particle-color);opacity:var(--opacity,.55);animation:season-drift var(--duration) linear var(--delay) infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.08))}
+@keyframes season-drift{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:var(--opacity,.55)}90%{opacity:var(--opacity,.55)}100%{transform:translate3d(var(--sway),115vh,0) rotate(var(--spin,240deg));opacity:0}}
+.season-particle.glow{animation-name:season-glow;top:var(--y);left:var(--x)}
+@keyframes season-glow{0%,100%{transform:scale(.8);opacity:.25}50%{transform:scale(1.2);opacity:.8}}
+body[data-season="christmas"] .season-particle{ text-shadow:0 0 8px rgba(255,255,255,.8)}
+body[data-season="vesak"] .season-particle{filter:drop-shadow(0 0 7px rgba(255,190,65,.35))}
+@media(prefers-reduced-motion:reduce){.season-layer{display:none!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:22px 4%;flex-direction:column;border-bottom:1px solid #ddd}.menu{display:block}.gallery{grid-template-columns:repeat(2,1fr)}.service-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:20px}.hero{padding:75px 0}.meta{gap:20px}}
-@media(max-width:520px){h1{letter-spacing:-3px}.gallery{grid-template-columns:1fr}.project,.project img{min-height:280px}.section-head,.contact-inner{align-items:flex-start;flex-direction:column}.meta{margin-top:48px}.service{min-height:160px;padding:18px}.service h3{font-size:17px}}
+@media(max-width:520px){h1{letter-spacing:-3px}.gallery{grid-template-columns:1fr}.project,.project img{min-height:280px}.section-head,.contact-inner{align-items:flex-start;flex-direction:column}.meta{margin-top:48px}.service{min-height:160px;padding:18px}.service h3{font-size:17px}.season-tag{font-size:9px;letter-spacing:1px}}
 </style></head>
 <body>
+<div class="season-layer" id="seasonLayer" aria-hidden="true"></div>
 <header><div class="wrap nav"><a class="brand" href="#">HD <b>EDITINGS.</b></a><nav id="nav"><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><button class="menu" id="menu" aria-label="Open menu">☰</button></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">Independent creative studio · Sri Lanka</div><h1>DESIGN THAT<br>MAKES YOU <span>STAND OUT.</span></h1><p>Graphic design and video editing for brands, creators and businesses. Bold visuals, clear communication and details that make every project count.</p><div class="actions"><a class="btn primary" href="#work">EXPLORE MY WORK ↗</a><a class="btn" href="#contact">LET’S WORK TOGETHER</a></div><div class="meta"><div><strong>04</strong><small>Creative categories</small></div><div><strong>HD</strong><small>Design & editing</small></div><div><strong>24/7</strong><small>Online portfolio</small></div></div></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">Independent creative studio · Sri Lanka</div><div class="season-tag" id="seasonTag"><span class="season-dot"></span><span id="seasonText">A little seasonal detail</span></div><h1>DESIGN THAT<br>MAKES YOU <span>STAND OUT.</span></h1><p>Graphic design and video editing for brands, creators and businesses. Bold visuals, clear communication and details that make every project count.</p><div class="actions"><a class="btn primary" href="#work">EXPLORE MY WORK ↗</a><a class="btn" href="#contact">LET’S WORK TOGETHER</a></div><div class="meta"><div><strong>04</strong><small>Creative categories</small></div><div><strong>HD</strong><small>Design & editing</small></div><div><strong>24/7</strong><small>Online portfolio</small></div></div></div></section>
 <section id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Selected projects</div><h2>THE WORK.</h2></div><p>A collection of creative work across social media, education, video and digital content.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all">ALL WORK</button><button class="filter" data-filter="facebook">FB POSTS</button><button class="filter" data-filter="tute">TUTE COVERS</button><button class="filter" data-filter="video">VIDEO EDITING</button><button class="filter" data-filter="youtube">YOUTUBE THUMBNAILS</button></div><div class="gallery" id="gallery"><div class="empty">Your projects will appear here. Add your first designs through the admin uploader.</div></div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What I create</div><h2>MY SERVICES.</h2></div><p>Creative solutions made to help your content look professional and memorable.</p></div><div class="service-grid">
 <div class="service"><div class="num">01 / SOCIAL</div><h3>Facebook Posts</h3><p>Promotional creatives, campaigns and branded social media content.</p></div>
@@ -66,6 +79,48 @@ async function render(filter='all'){
     return `<article class="project"><img src="${esc(u.publicUrl)}" alt="${esc(p.title)}" loading="lazy"><div class="project-info"><small>${label(p.category)}</small><strong>${esc(p.title)}</strong></div></article>`;
   }).join('');
 }
+
+/* Month-based seasonal themes: automatically follows the visitor's local calendar. */
+const seasonalThemes = {
+  0:{name:'NEW YEAR EDITION',greeting:'A fresh year. Fresh creative energy.',accent:'#b88735',symbols:['✦','✧','✳','·'],colors:['#b88735','#e2bd70','#ffffff'],motion:'confetti'},
+  1:{name:'FEBRUARY EDITION',greeting:'Made with a little extra love.',accent:'#c13b58',symbols:['♥','♡','✦','·'],colors:['#c13b58','#e99aaa','#ffffff'],motion:'hearts'},
+  2:{name:'SPRING EDITION',greeting:'A fresh season of new ideas.',accent:'#b36a83',symbols:['✿','❀','✧','·'],colors:['#b36a83','#e7a9b9','#d8c6a3'],motion:'petals'},
+  3:{name:'AVURUDU EDITION',greeting:'Wishing you a bright and joyful Avurudu.',accent:'#bd6c24',symbols:['✿','✦','❋','·'],colors:['#bd6c24','#e3b44e','#a84d32'],motion:'avurudu'},
+  4:{name:'VESAK EDITION',greeting:'A season of light, peace and kindness.',accent:'#b58a35',symbols:['✧','✦','◦','·'],colors:['#b58a35','#f1d58c','#ffffff'],motion:'vesak'},
+  5:{name:'MONSOON EDITION',greeting:'Fresh ideas for a new season.',accent:'#477d9b',symbols:['⌁','·','✧','◦'],colors:['#477d9b','#91b9ce','#d9e8ef'],motion:'rain'},
+  6:{name:'TROPICAL EDITION',greeting:'Bright ideas. Bold creative energy.',accent:'#32846d',symbols:['✦','❋','·','✧'],colors:['#32846d','#8abf91','#e3c56b'],motion:'tropical'},
+  7:{name:'CREATIVE EDITION',greeting:'Keep creating. Keep moving forward.',accent:'#5579a5',symbols:['✦','◇','○','·'],colors:['#5579a5','#9bb6d5','#ffffff'],motion:'float'},
+  8:{name:'FRESH START EDITION',greeting:'New ideas are always in season.',accent:'#8a6a9e',symbols:['✧','◇','✦','·'],colors:['#8a6a9e','#c4a7d1','#e6d9ed'],motion:'float'},
+  9:{name:'AUTUMN EDITION',greeting:'A little change. A lot of inspiration.',accent:'#b56b32',symbols:['✦','❧','·','✧'],colors:['#b56b32','#d69a58','#8d5944'],motion:'leaves'},
+  10:{name:'FESTIVE LIGHTS EDITION',greeting:'Let your creativity shine bright.',accent:'#9a7131',symbols:['✧','✦','◦','·'],colors:['#9a7131','#e1c27c','#ffffff'],motion:'lights'},
+  11:{name:'CHRISTMAS EDITION',greeting:'Wishing you a creative and joyful Christmas.',accent:'#b52b28',symbols:['❄','✦','❅','·'],colors:['#b52b28','#ffffff','#4d8b69'],motion:'snow'}
+};
+function applySeasonalTheme(){
+  const month=new Date().getMonth();
+  const theme=seasonalThemes[month];
+  document.body.dataset.season=theme.motion;
+  document.documentElement.style.setProperty('--season-accent',theme.accent);
+  document.getElementById('seasonText').textContent=theme.name+' · '+theme.greeting;
+  const layer=document.getElementById('seasonLayer');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion)return;
+  const count=theme.motion==='rain'?22:16;
+  for(let i=0;i<count;i++){
+    const particle=document.createElement('span');
+    particle.className='season-particle';
+    particle.textContent=theme.symbols[i%theme.symbols.length];
+    particle.style.setProperty('--x',`${(i*37+11)%100}%`);
+    particle.style.setProperty('--size',`${12+(i*7)%17}px`);
+    particle.style.setProperty('--duration',`${12+(i*11)%17}s`);
+    particle.style.setProperty('--delay',`${-(i*3)%22}s`);
+    particle.style.setProperty('--sway',`${((i*29)%100)-50}px`);
+    particle.style.setProperty('--spin',`${180+(i*43)%360}deg`);
+    particle.style.setProperty('--opacity',`${.24+((i*13)%35)/100}`);
+    particle.style.setProperty('--particle-color',theme.colors[i%theme.colors.length]);
+    layer.appendChild(particle);
+  }
+}
+applySeasonalTheme();
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});
 document.getElementById('menu').onclick=()=>{const n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex'};
 document.getElementById('year').textContent=new Date().getFullYear();
