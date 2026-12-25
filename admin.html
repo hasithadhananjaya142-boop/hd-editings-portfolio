@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HD Editings — Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#111;font:15px Arial,sans-serif}.wrap{max-width:850px;margin:42px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:#e10600}a{color:#e10600;text-decoration:none}.panel{background:#fff;padding:26px;margin-top:24px;border:1px solid #ddd}.hint{font-size:13px;color:#666;line-height:1.6}label{display:block;font-size:12px;font-weight:bold;margin:17px 0 7px}input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;background:white;font-size:14px}textarea{min-height:80px;resize:vertical}button{background:#e10600;color:white;border:0;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:16px}button.secondary{background:#222}button:disabled{opacity:.5;cursor:not-allowed}.notice{padding:12px;background:#fff2f1;color:#8b100c;font-size:13px;line-height:1.5;margin:14px 0}.status{font-size:13px;margin-top:14px;line-height:1.5}.item{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.item img{width:90px;height:70px;object-fit:cover;background:#eee}.item small{display:block;color:#777;margin-top:5px}.item button{margin:0;padding:9px 12px;background:#222}.hidden{display:none!important}.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:14px}.preview-card{border:1px solid #e5e5e5;padding:8px;min-width:0}.preview-card img{width:100%;height:95px;object-fit:cover;background:#eee}.preview-card small{display:block;overflow-wrap:anywhere;color:#555;margin-top:6px;font-size:11px}.progress-track{height:8px;background:#eee;margin-top:12px;overflow:hidden}.progress-bar{height:100%;width:0;background:#e10600;transition:width .2s}@media(max-width:540px){.item{grid-template-columns:70px 1fr}.item img{width:70px;height:65px}.item button{grid-column:2;justify-self:start}.panel{padding:20px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#111;font:15px Arial,sans-serif}.wrap{max-width:850px;margin:42px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:#e10600}a{color:#e10600;text-decoration:none}.panel{background:#fff;padding:26px;margin-top:24px;border:1px solid #ddd}.hint{font-size:13px;color:#666;line-height:1.6}label{display:block;font-size:12px;font-weight:bold;margin:17px 0 7px}input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;background:white;font-size:14px}textarea{min-height:80px;resize:vertical}button{background:#e10600;color:white;border:0;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:16px}button.secondary{background:#222}button:disabled{opacity:.5;cursor:not-allowed}.notice{padding:12px;background:#fff2f1;color:#8b100c;font-size:13px;line-height:1.5;margin:14px 0}.status{font-size:13px;margin-top:14px;line-height:1.5}.item{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.item img{width:90px;height:70px;object-fit:cover;background:#eee}.item small{display:block;color:#777;margin-top:5px}.item button{margin:0;padding:9px 12px;background:#222}.hidden{display:none!important}.category-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e8e8e8}.category-row small{display:block;color:#777;margin-top:4px}.category-actions{display:flex;gap:7px;flex-wrap:wrap}.category-actions button{margin:0;padding:8px 10px;font-size:11px}.category-actions .rename{background:#333}.category-actions .remove{background:#8b100c}.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:14px}.preview-card{border:1px solid #e5e5e5;padding:8px;min-width:0}.preview-card img{width:100%;height:95px;object-fit:cover;background:#eee}.preview-card small{display:block;overflow-wrap:anywhere;color:#555;margin-top:6px;font-size:11px}.progress-track{height:8px;background:#eee;margin-top:12px;overflow:hidden}.progress-bar{height:100%;width:0;background:#e10600;transition:width .2s}@media(max-width:540px){.item{grid-template-columns:70px 1fr}.item img{width:70px;height:65px}.item button{grid-column:2;justify-self:start}.panel{padding:20px}}
 </style></head><body><div class="wrap"><div class="top"><div class="brand">HD <span>EDITINGS.</span> / ADMIN</div><a href="index.html">View website ↗</a></div>
 <div class="panel" id="loginPanel"><h2>Admin login</h2><p class="hint">Sign in with the admin email account you created in Supabase Authentication.</p>
 <form id="loginForm"><label>EMAIL</label><input id="email" type="email" required autocomplete="username" value="hasithadhananjaya141@gmail.com"><label>PASSWORD</label><input id="password" type="password" required autocomplete="current-password"><button type="submit">SIGN IN</button></form><div class="status" id="loginStatus" role="status"></div></div>
-<div class="panel hidden" id="dashboard"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Portfolio dashboard</h2><button class="secondary" id="logout" type="button">SIGN OUT</button></div><p class="hint">Choose several images at once. Each image will be published as a separate portfolio project.</p>
-<form id="projectForm"><label>PROJECT TITLE PREFIX (OPTIONAL)</label><input id="title" maxlength="70" placeholder="e.g. New Year design — leave blank to use each filename"><p class="hint">If you leave this blank, each project title will be created from its image filename.</p><label>CATEGORY</label><select id="category"><option value="facebook">Facebook Posts</option><option value="tute">Tute Cover Pages</option><option value="video">Video Editing</option><option value="youtube">YouTube Thumbnails</option></select><label>DESCRIPTION (OPTIONAL — USED FOR ALL SELECTED IMAGES)</label><textarea id="description" maxlength="500" placeholder="A short description"></textarea><label>SELECT IMAGES</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" multiple required><p class="hint">Select multiple JPG, PNG or WebP images. Maximum 10 MB per image.</p><div id="preview" class="preview-grid"></div><button id="uploadBtn" type="submit">UPLOAD & PUBLISH ALL</button></form><div class="progress-track hidden" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div><div class="status" id="uploadStatus" role="status"></div><h3>Your projects</h3><div id="projects"><p class="hint">Loading…</p></div></div></div>
+<div class="panel hidden" id="dashboard"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Portfolio dashboard</h2><button class="secondary" id="logout" type="button">SIGN OUT</button></div><p class="hint">Manage your portfolio sections below, then upload several images into any section.</p>
+<div class="panel" style="margin:18px 0 24px;padding:20px;background:#fafafa">
+<h3 style="margin-top:0">Manage sections</h3>
+<p class="hint">Add a new section, rename an existing one, or delete an empty section.</p>
+<form id="categoryForm" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end">
+<div><label for="newCategory">NEW SECTION NAME</label><input id="newCategory" maxlength="40" placeholder="e.g. Handbills" required></div>
+<button id="addCategoryBtn" type="submit" style="margin:0">ADD SECTION</button>
+</form>
+<div id="categoryStatus" class="status" role="status"></div>
+<div id="categoryList"><p class="hint">Loading sections…</p></div>
+</div>
+<form id="projectForm"><label>PROJECT TITLE PREFIX (OPTIONAL)</label><input id="title" maxlength="70" placeholder="e.g. New Year design — leave blank to use each filename"><p class="hint">If you leave this blank, each project title will be created from its image filename.</p><label>CATEGORY</label><select id="category" required><option value="">Loading sections…</option></select><label>DESCRIPTION (OPTIONAL — USED FOR ALL SELECTED IMAGES)</label><textarea id="description" maxlength="500" placeholder="A short description"></textarea><label>SELECT IMAGES</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" multiple required><p class="hint">Select multiple JPG, PNG or WebP images. Maximum 10 MB per image.</p><div id="preview" class="preview-grid"></div><button id="uploadBtn" type="submit">UPLOAD & PUBLISH ALL</button></form><div class="progress-track hidden" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div><div class="status" id="uploadStatus" role="status"></div><h3>Your projects</h3><div id="projects"><p class="hint">Loading…</p></div></div></div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
@@ -14,9 +24,82 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const ADMIN_EMAIL='hasithadhananjaya141@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const label=c=>({facebook:'Facebook Posts',tute:'Tute Covers',video:'Video Editing',youtube:'YouTube Thumbnails'})[c]||c;
+let categories=[];
+const categoryName=c=>categories.find(x=>x.slug===c)?.name||c;
+const label=c=>categoryName(c);
 function status(id,msg,isError=false){$(id).textContent=msg;$(id).style.color=isError?'#b00020':'#176b36'}
-function showDashboard(user){const allowed=user?.email?.toLowerCase()===ADMIN_EMAIL;if(!allowed){status('loginStatus','This account is not authorised as the HD Editings admin.',true);return;} $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');loadProjects();}
+function showDashboard(user){const allowed=user?.email?.toLowerCase()===ADMIN_EMAIL;if(!allowed){status('loginStatus','This account is not authorised as the HD Editings admin.',true);return;} $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');loadCategories().then(loadProjects);}
+
+function makeSlug(name){
+ return name.toLowerCase().trim().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50);
+}
+async function loadCategories(){
+ const {data,error}=await supabase.from('portfolio_categories').select('name,slug,created_at').order('created_at',{ascending:true});
+ if(error){
+  $('categoryList').textContent='Could not load sections: '+error.message+' — please run the setup SQL first.';
+  $('category').innerHTML='<option value="">Sections unavailable</option>';
+  return;
+ }
+ categories=data||[];
+ $('category').innerHTML=categories.length
+  ? categories.map(c=>`<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')
+  : '<option value="">Add a section first</option>';
+ await refreshCategoryList();
+}
+async function refreshCategoryList(){
+ const box=$('categoryList');
+ if(!categories.length){box.innerHTML='<p class="hint">No sections yet. Add your first section above.</p>';return;}
+ const counts={};
+ const {data:projects,error}=await supabase.from('projects').select('category');
+ if(error){box.textContent='Could not check project counts: '+error.message;return;}
+ (projects||[]).forEach(p=>counts[p.category]=(counts[p.category]||0)+1);
+ box.innerHTML=categories.map(c=>`<div class="category-row"><div><strong>${esc(c.name)}</strong><small>${counts[c.slug]||0} project(s) · ${esc(c.slug)}</small></div><div class="category-actions"><button type="button" class="rename" data-rename="${esc(c.slug)}">RENAME</button><button type="button" class="remove" data-remove-category="${esc(c.slug)}">DELETE</button></div></div>`).join('');
+}
+$('categoryForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('newCategory').value.trim();
+ const slug=makeSlug(name);
+ if(!name||!slug){status('categoryStatus','Please enter a section name using letters or numbers.',true);return;}
+ if(categories.some(c=>c.slug===slug||c.name.toLowerCase()===name.toLowerCase())){status('categoryStatus','A section with that name already exists.',true);return;}
+ $('addCategoryBtn').disabled=true;
+ const {error}=await supabase.from('portfolio_categories').insert({name,slug});
+ $('addCategoryBtn').disabled=false;
+ if(error){status('categoryStatus','Could not add section: '+error.message,true);return;}
+ $('newCategory').value='';
+ status('categoryStatus',`"${name}" section added.`);
+ await loadCategories();
+});
+$('categoryList').addEventListener('click',async e=>{
+ const rename=e.target.closest('button[data-rename]');
+ const remove=e.target.closest('button[data-remove-category]');
+ if(rename){
+  const slug=rename.dataset.rename;
+  const current=categories.find(c=>c.slug===slug);
+  const next=prompt('Enter the new section name:',current?.name||'');
+  if(next===null)return;
+  const name=next.trim();
+  if(!name){status('categoryStatus','Section name cannot be empty.',true);return;}
+  if(categories.some(c=>c.slug!==slug&&c.name.toLowerCase()===name.toLowerCase())){status('categoryStatus','Another section already uses that name.',true);return;}
+  const {error}=await supabase.from('portfolio_categories').update({name}).eq('slug',slug);
+  if(error){status('categoryStatus','Rename failed: '+error.message,true);return;}
+  status('categoryStatus','Section renamed.');
+  await loadCategories();
+ }
+ if(remove){
+  const slug=remove.dataset.removeCategory;
+  const current=categories.find(c=>c.slug===slug);
+  const {count,error}=await supabase.from('projects').select('id',{count:'exact',head:true}).eq('category',slug);
+  if(error){status('categoryStatus','Could not check section projects: '+error.message,true);return;}
+  if(count>0){status('categoryStatus',`Cannot delete "${current?.name}". It contains ${count} project(s). Delete or move those projects first.`,true);return;}
+  if(!confirm(`Delete the empty section "${current?.name}"?`))return;
+  const {error:delError}=await supabase.from('portfolio_categories').delete().eq('slug',slug);
+  if(delError){status('categoryStatus','Delete failed: '+delError.message,true);return;}
+  status('categoryStatus',`"${current?.name}" section deleted.`);
+  await loadCategories();
+ }
+});
+
 async function loadProjects(){
  const box=$('projects');box.innerHTML='<p class="hint">Loading projects…</p>';
  const {data,error}=await supabase.from('projects').select('id,title,category,image_path,published,created_at').order('created_at',{ascending:false});
@@ -48,6 +131,7 @@ $('projectForm').addEventListener('submit',async e=>{
  $('uploadBtn').disabled=true;$('image').disabled=true;
  $('progressTrack').classList.remove('hidden');$('progressBar').style.width='0%';
  const prefix=$('title').value.trim();const category=$('category').value;const description=$('description').value.trim();
+ if(!category){status('uploadStatus','Please add and select a section first.',true);$('uploadBtn').disabled=false;$('image').disabled=false;return;}
  let completed=0;const failures=[];
  for(const file of files){
   const rawExt=file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
@@ -69,7 +153,8 @@ $('projectForm').addEventListener('submit',async e=>{
   status('uploadStatus',`Success! All ${files.length} image${files.length===1?'':'s'} published as separate projects.`);
  }
  await loadProjects();
+ await refreshCategoryList();
 });
-$('projects').addEventListener('click',async e=>{const b=e.target.closest('button[data-delete]');if(!b)return;if(!confirm('Delete this project and its image?'))return;b.disabled=true;const id=b.dataset.delete,path=b.dataset.path;const d=await supabase.from('projects').delete().eq('id',id);if(d.error){status('uploadStatus','Delete failed: '+d.error.message,true);b.disabled=false;return;}const s=await supabase.storage.from('portfolio-images').remove([path]);if(s.error)status('uploadStatus','Project removed, but image cleanup failed: '+s.error.message,true);else status('uploadStatus','Project deleted.');await loadProjects();});
+$('projects').addEventListener('click',async e=>{const b=e.target.closest('button[data-delete]');if(!b)return;if(!confirm('Delete this project and its image?'))return;b.disabled=true;const id=b.dataset.delete,path=b.dataset.path;const d=await supabase.from('projects').delete().eq('id',id);if(d.error){status('uploadStatus','Delete failed: '+d.error.message,true);b.disabled=false;return;}const s=await supabase.storage.from('portfolio-images').remove([path]);if(s.error)status('uploadStatus','Project removed, but image cleanup failed: '+s.error.message,true);else status('uploadStatus','Project deleted.');await loadProjects();await refreshCategoryList();});
 const {data:{session}}=await supabase.auth.getSession();if(session)showDashboard(session.user);
 </script></body></html>
