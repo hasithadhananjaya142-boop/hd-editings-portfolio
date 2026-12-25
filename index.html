@@ -48,7 +48,7 @@ body[data-season="vesak"] .season-particle{filter:drop-shadow(0 0 7px rgba(255,1
 <header><div class="wrap nav"><a class="brand" href="#">HD <b>EDITINGS.</b></a><nav id="nav"><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><button class="menu" id="menu" aria-label="Open menu">☰</button></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="eyebrow">Independent creative studio · Sri Lanka</div><div class="season-tag" id="seasonTag"><span class="season-dot"></span><span id="seasonText">A little seasonal detail</span></div><h1>DESIGN THAT<br>MAKES YOU <span>STAND OUT.</span></h1><p>Graphic design and video editing for brands, creators and businesses. Bold visuals, clear communication and details that make every project count.</p><div class="actions"><a class="btn primary" href="#work">EXPLORE MY WORK ↗</a><a class="btn" href="#contact">LET’S WORK TOGETHER</a></div><div class="meta"><div><strong>04</strong><small>Creative categories</small></div><div><strong>HD</strong><small>Design & editing</small></div><div><strong>24/7</strong><small>Online portfolio</small></div></div></div></section>
-<section id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Selected projects</div><h2>THE WORK.</h2></div><p>A collection of creative work across social media, education, video and digital content.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all">ALL WORK</button><button class="filter" data-filter="facebook">FB POSTS</button><button class="filter" data-filter="tute">TUTE COVERS</button><button class="filter" data-filter="video">VIDEO EDITING</button><button class="filter" data-filter="youtube">YOUTUBE THUMBNAILS</button></div><div class="gallery" id="gallery"><div class="empty">Your projects will appear here. Add your first designs through the admin uploader.</div></div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Selected projects</div><h2>THE WORK.</h2></div><p>A collection of creative work across social media, education, video and digital content.</p></div><div class="filters" id="filters"><button class="filter active" data-filter="all">ALL WORK</button></div><div class="gallery" id="gallery"><div class="empty">Your projects will appear here. Add your first designs through the admin uploader.</div></div></div></section>
 <section class="services" id="services"><div class="wrap"><div class="section-head"><div><div class="eyebrow">What I create</div><h2>MY SERVICES.</h2></div><p>Creative solutions made to help your content look professional and memorable.</p></div><div class="service-grid">
 <div class="service"><div class="num">01 / SOCIAL</div><h3>Facebook Posts</h3><p>Promotional creatives, campaigns and branded social media content.</p></div>
 <div class="service"><div class="num">02 / EDUCATION</div><h3>Tute Cover Pages</h3><p>Eye-catching covers and educational publication layouts.</p></div>
@@ -63,8 +63,17 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const label=c=>({facebook:'Facebook post',tute:'Tute cover page',video:'Video editing',youtube:'YouTube thumbnail'})[c]||'Project';
 let activeFilter='all';
+let categories=[];
+const categoryName=c=>categories.find(x=>x.slug===c)?.name||({facebook:'Facebook Posts',tute:'Tute Cover Pages',video:'Video Editing',youtube:'YouTube Thumbnails'})[c]||c;
+const label=c=>categoryName(c);
+async function loadCategories(){
+ const {data,error}=await supabase.from('portfolio_categories').select('name,slug').order('created_at',{ascending:true});
+ if(error){console.error('Could not load portfolio sections:',error);return;}
+ categories=data||[];
+ const filters=document.getElementById('filters');
+ filters.innerHTML='<button class="filter active" data-filter="all">ALL WORK</button>'+categories.map(c=>`<button class="filter" data-filter="${esc(c.slug)}">${esc(c.name.toUpperCase())}</button>`).join('');
+}
 async function render(filter='all'){
   activeFilter=filter;
   const g=document.getElementById('gallery');
@@ -124,6 +133,7 @@ applySeasonalTheme();
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});
 document.getElementById('menu').onclick=()=>{const n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex'};
 document.getElementById('year').textContent=new Date().getFullYear();
+await loadCategories();
 render();
 </script>
 
