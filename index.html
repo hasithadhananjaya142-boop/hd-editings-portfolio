@@ -43,15 +43,31 @@ footer{background:var(--black);color:white;padding:25px 0;font-size:11px}.foot{d
 <div class="service"><div class="num">04 / YOUTUBE</div><h3>YouTube Thumbnails</h3><p>Bold, clickable thumbnail designs that communicate instantly.</p></div>
 </div></div></section>
 <section id="about"><div class="wrap about-grid"><div><div class="eyebrow">A little about me</div><div class="about-copy">I turn ideas into <span>visual experiences</span> that help people and brands get noticed.</div></div><div class="about-note">Welcome to HD Editings. This portfolio is where I share selected graphic design and video editing projects. Browse by category to explore the work, and get in touch when you’re ready to create something together.</div></div></section>
-<section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">Have a project in mind?</div><h2>LET’S CREATE<br>SOMETHING GREAT.</h2><p>Tell me what you’re working on. Let’s bring your idea to life.</p></div><a class="btn primary" id="contactBtn" href="mailto:hello@hdeditings.com">GET IN TOUCH ↗</a></div></section>
+<section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">Have a project in mind?</div><h2>LET’S CREATE<br>SOMETHING GREAT.</h2><p>Tell me what you’re working on. Let’s bring your idea to life.</p></div><a class="btn primary" id="contactBtn" href="mailto:hasithadhananjaya141@gmail.com">GET IN TOUCH ↗</a></div></section>
 </main><footer><div class="wrap foot"><span>© <span id="year"></span> <b>HD EDITINGS.</b> All rights reserved.</span><span>DESIGNED WITH PURPOSE.</span></div></footer>
-<script>
-const defaultProjects=[];
-const saved=()=>{try{return JSON.parse(localStorage.getItem('hdProjects')||'[]')}catch(e){return []}};
-function render(filter='all'){const items=saved().filter(x=>filter==='all'||x.category===filter);const g=document.getElementById('gallery');if(!items.length){g.innerHTML='<div class="empty">No projects in this category yet. New work will appear here when uploaded.</div>';return;}g.innerHTML=items.map((p,i)=>`<article class="project"><img src="${p.image}" alt="${esc(p.title)}" loading="lazy"><div class="project-info"><small>${label(p.category)}</small><strong>${esc(p.title)}</strong></div></article>`).join('')}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function label(c){return ({facebook:'Facebook post',tute:'Tute cover page',video:'Video editing',youtube:'YouTube thumbnail'})[c]||'Project'}
-document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('button[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});
-document.getElementById('menu').onclick=()=>{let n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex'};
-document.getElementById('year').textContent=new Date().getFullYear();render();
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=c=>({facebook:'Facebook post',tute:'Tute cover page',video:'Video editing',youtube:'YouTube thumbnail'})[c]||'Project';
+let activeFilter='all';
+async function render(filter='all'){
+  activeFilter=filter;
+  const g=document.getElementById('gallery');
+  g.innerHTML='<div class="empty">Loading projects…</div>';
+  let q=supabase.from('projects').select('id,title,category,description,image_path,created_at').eq('published',true).order('created_at',{ascending:false});
+  if(filter!=='all') q=q.eq('category',filter);
+  const {data,error}=await q;
+  if(error){g.innerHTML='<div class="empty">Portfolio is temporarily unavailable. Please try again later.</div>';console.error(error);return;}
+  if(!data?.length){g.innerHTML='<div class="empty">No projects in this category yet. New work will appear here when uploaded.</div>';return;}
+  g.innerHTML=data.map(p=>{
+    const {data:u}=supabase.storage.from('portfolio-images').getPublicUrl(p.image_path);
+    return `<article class="project"><img src="${esc(u.publicUrl)}" alt="${esc(p.title)}" loading="lazy"><div class="project-info"><small>${label(p.category)}</small><strong>${esc(p.title)}</strong></div></article>`;
+  }).join('');
+}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render(b.dataset.filter)});
+document.getElementById('menu').onclick=()=>{const n=document.getElementById('nav');n.style.display=n.style.display==='flex'?'none':'flex'};
+document.getElementById('year').textContent=new Date().getFullYear();
+render();
 </script></body></html>
