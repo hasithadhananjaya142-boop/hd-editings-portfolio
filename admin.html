@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HD Editings — Admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#111;font:15px Arial,sans-serif}.wrap{max-width:850px;margin:42px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:#e10600}a{color:#e10600;text-decoration:none}.panel{background:#fff;padding:26px;margin-top:24px;border:1px solid #ddd}.hint{font-size:13px;color:#666;line-height:1.6}label{display:block;font-size:12px;font-weight:bold;margin:17px 0 7px}input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;background:white;font-size:14px}textarea{min-height:80px;resize:vertical}button{background:#e10600;color:white;border:0;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:16px}button.secondary{background:#222}button:disabled{opacity:.5;cursor:not-allowed}.notice{padding:12px;background:#fff2f1;color:#8b100c;font-size:13px;line-height:1.5;margin:14px 0}.status{font-size:13px;margin-top:14px;line-height:1.5}.item{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.item img{width:90px;height:70px;object-fit:cover;background:#eee}.item small{display:block;color:#777;margin-top:5px}.item button{margin:0;padding:9px 12px;background:#222}.hidden{display:none!important}@media(max-width:540px){.item{grid-template-columns:70px 1fr}.item img{width:70px;height:65px}.item button{grid-column:2;justify-self:start}}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#111;font:15px Arial,sans-serif}.wrap{max-width:850px;margin:42px auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900;letter-spacing:-1px}.brand span{color:#e10600}a{color:#e10600;text-decoration:none}.panel{background:#fff;padding:26px;margin-top:24px;border:1px solid #ddd}.hint{font-size:13px;color:#666;line-height:1.6}label{display:block;font-size:12px;font-weight:bold;margin:17px 0 7px}input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;background:white;font-size:14px}textarea{min-height:80px;resize:vertical}button{background:#e10600;color:white;border:0;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:16px}button.secondary{background:#222}button:disabled{opacity:.5;cursor:not-allowed}.notice{padding:12px;background:#fff2f1;color:#8b100c;font-size:13px;line-height:1.5;margin:14px 0}.status{font-size:13px;margin-top:14px;line-height:1.5}.item{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.item img{width:90px;height:70px;object-fit:cover;background:#eee}.item small{display:block;color:#777;margin-top:5px}.item button{margin:0;padding:9px 12px;background:#222}.hidden{display:none!important}.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:14px}.preview-card{border:1px solid #e5e5e5;padding:8px;min-width:0}.preview-card img{width:100%;height:95px;object-fit:cover;background:#eee}.preview-card small{display:block;overflow-wrap:anywhere;color:#555;margin-top:6px;font-size:11px}.progress-track{height:8px;background:#eee;margin-top:12px;overflow:hidden}.progress-bar{height:100%;width:0;background:#e10600;transition:width .2s}@media(max-width:540px){.item{grid-template-columns:70px 1fr}.item img{width:70px;height:65px}.item button{grid-column:2;justify-self:start}.panel{padding:20px}}
 </style></head><body><div class="wrap"><div class="top"><div class="brand">HD <span>EDITINGS.</span> / ADMIN</div><a href="index.html">View website ↗</a></div>
 <div class="panel" id="loginPanel"><h2>Admin login</h2><p class="hint">Sign in with the admin email account you created in Supabase Authentication.</p>
 <form id="loginForm"><label>EMAIL</label><input id="email" type="email" required autocomplete="username" value="hasithadhananjaya141@gmail.com"><label>PASSWORD</label><input id="password" type="password" required autocomplete="current-password"><button type="submit">SIGN IN</button></form><div class="status" id="loginStatus" role="status"></div></div>
-<div class="panel hidden" id="dashboard"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Portfolio dashboard</h2><button class="secondary" id="logout" type="button">SIGN OUT</button></div><p class="hint">Upload an image, choose its category, and publish it to your live portfolio.</p>
-<form id="projectForm"><label>PROJECT TITLE</label><input id="title" maxlength="70" required placeholder="e.g. New Year promotional design"><label>CATEGORY</label><select id="category"><option value="facebook">Facebook Posts</option><option value="tute">Tute Cover Pages</option><option value="video">Video Editing</option><option value="youtube">YouTube Thumbnails</option></select><label>DESCRIPTION (OPTIONAL)</label><textarea id="description" maxlength="500" placeholder="A short description"></textarea><label>IMAGE FILE</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" required><p class="hint">JPG, PNG or WebP. Maximum 10 MB.</p><button id="uploadBtn" type="submit">UPLOAD & PUBLISH</button></form><div class="status" id="uploadStatus" role="status"></div><h3>Your projects</h3><div id="projects"><p class="hint">Loading…</p></div></div></div>
+<div class="panel hidden" id="dashboard"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>Portfolio dashboard</h2><button class="secondary" id="logout" type="button">SIGN OUT</button></div><p class="hint">Choose several images at once. Each image will be published as a separate portfolio project.</p>
+<form id="projectForm"><label>PROJECT TITLE PREFIX (OPTIONAL)</label><input id="title" maxlength="70" placeholder="e.g. New Year design — leave blank to use each filename"><p class="hint">If you leave this blank, each project title will be created from its image filename.</p><label>CATEGORY</label><select id="category"><option value="facebook">Facebook Posts</option><option value="tute">Tute Cover Pages</option><option value="video">Video Editing</option><option value="youtube">YouTube Thumbnails</option></select><label>DESCRIPTION (OPTIONAL — USED FOR ALL SELECTED IMAGES)</label><textarea id="description" maxlength="500" placeholder="A short description"></textarea><label>SELECT IMAGES</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" multiple required><p class="hint">Select multiple JPG, PNG or WebP images. Maximum 10 MB per image.</p><div id="preview" class="preview-grid"></div><button id="uploadBtn" type="submit">UPLOAD & PUBLISH ALL</button></form><div class="progress-track hidden" id="progressTrack"><div class="progress-bar" id="progressBar"></div></div><div class="status" id="uploadStatus" role="status"></div><h3>Your projects</h3><div id="projects"><p class="hint">Loading…</p></div></div></div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
@@ -24,21 +24,51 @@ async function loadProjects(){
  if(!data?.length){box.innerHTML='<p class="hint">No projects uploaded yet.</p>';return;}
  box.innerHTML=data.map(p=>{const {data:u}=supabase.storage.from('portfolio-images').getPublicUrl(p.image_path);return `<div class="item"><img src="${esc(u.publicUrl)}" alt=""><div><strong>${esc(p.title)}</strong><small>${label(p.category)} · ${p.published?'Published':'Hidden'}</small></div><button type="button" data-delete="${esc(p.id)}" data-path="${esc(p.image_path)}">DELETE</button></div>`}).join('');
 }
+$('image').addEventListener('change',()=>{
+ const files=Array.from($('image').files||[]);const preview=$('preview');preview.innerHTML='';
+ files.forEach(file=>{
+  const card=document.createElement('div');card.className='preview-card';
+  const img=document.createElement('img');const name=document.createElement('small');name.textContent=file.name;
+  const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);
+  card.append(img,name);preview.append(card);
+ });
+ if(files.length)status('uploadStatus',`${files.length} image${files.length===1?'':'s'} selected. Check the previews, then upload.`);
+});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();status('loginStatus','Signing in…');const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){status('loginStatus',error.message,true);return;}if(data.user?.email?.toLowerCase()!==ADMIN_EMAIL){await supabase.auth.signOut();status('loginStatus','This account is not authorised.',true);return;}showDashboard(data.user);});
 $('logout').onclick=async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('password').value='';};
 $('projectForm').addEventListener('submit',async e=>{
- e.preventDefault();const file=$('image').files[0];if(!file)return;
- if(file.size>10*1024*1024){status('uploadStatus','Please choose an image under 10 MB.',true);return;}
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status('uploadStatus','Please use JPG, PNG or WebP.',true);return;}
- $('uploadBtn').disabled=true;status('uploadStatus','Uploading image…');
- const ext=file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
- const path=`${crypto.randomUUID()}.${ext}`;
- const up=await supabase.storage.from('portfolio-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
- if(up.error){status('uploadStatus','Image upload failed: '+up.error.message,true);$('uploadBtn').disabled=false;return;}
- status('uploadStatus','Saving project…');
- const ins=await supabase.from('projects').insert({title:$('title').value.trim(),category:$('category').value,description:$('description').value.trim(),image_path:path,published:true});
- if(ins.error){await supabase.storage.from('portfolio-images').remove([path]);status('uploadStatus','Could not save project: '+ins.error.message,true);$('uploadBtn').disabled=false;return;}
- $('projectForm').reset();status('uploadStatus','Published successfully. It is now available on your portfolio.');await loadProjects();$('uploadBtn').disabled=false;
+ e.preventDefault();
+ const files=Array.from($('image').files||[]);
+ if(!files.length){status('uploadStatus','Please select at least one image.',true);return;}
+ const allowedTypes=['image/jpeg','image/png','image/webp'];
+ for(const file of files){
+  if(file.size>10*1024*1024){status('uploadStatus',`"${file.name}" is over 10 MB. Please remove it or choose a smaller image.`,true);return;}
+  if(!allowedTypes.includes(file.type)){status('uploadStatus',`"${file.name}" is not JPG, PNG or WebP.`,true);return;}
+ }
+ $('uploadBtn').disabled=true;$('image').disabled=true;
+ $('progressTrack').classList.remove('hidden');$('progressBar').style.width='0%';
+ const prefix=$('title').value.trim();const category=$('category').value;const description=$('description').value.trim();
+ let completed=0;const failures=[];
+ for(const file of files){
+  const rawExt=file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path=`${crypto.randomUUID()}.${rawExt}`;
+  status('uploadStatus',`Uploading ${completed+1} of ${files.length}: ${file.name}`);
+  const up=await supabase.storage.from('portfolio-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  if(up.error){failures.push(`${file.name}: upload failed (${up.error.message})`);completed++;$('progressBar').style.width=`${Math.round(completed/files.length*100)}%`;continue;}
+  const baseName=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+  const projectTitle=(prefix?`${prefix} — ${baseName}`:baseName).slice(0,70)||'Untitled project';
+  const ins=await supabase.from('projects').insert({title:projectTitle,category,description,image_path:path,published:true});
+  if(ins.error){await supabase.storage.from('portfolio-images').remove([path]);failures.push(`${file.name}: could not save project (${ins.error.message})`);}
+  completed++;$('progressBar').style.width=`${Math.round(completed/files.length*100)}%`;
+ }
+ $('uploadBtn').disabled=false;$('image').disabled=false;
+ if(failures.length){
+  status('uploadStatus',`${files.length-failures.length} of ${files.length} images published. ${failures.join(' | ')}`,true);
+ }else{
+  $('projectForm').reset();$('preview').innerHTML='';
+  status('uploadStatus',`Success! All ${files.length} image${files.length===1?'':'s'} published as separate projects.`);
+ }
+ await loadProjects();
 });
 $('projects').addEventListener('click',async e=>{const b=e.target.closest('button[data-delete]');if(!b)return;if(!confirm('Delete this project and its image?'))return;b.disabled=true;const id=b.dataset.delete,path=b.dataset.path;const d=await supabase.from('projects').delete().eq('id',id);if(d.error){status('uploadStatus','Delete failed: '+d.error.message,true);b.disabled=false;return;}const s=await supabase.storage.from('portfolio-images').remove([path]);if(s.error)status('uploadStatus','Project removed, but image cleanup failed: '+s.error.message,true);else status('uploadStatus','Project deleted.');await loadProjects();});
 const {data:{session}}=await supabase.auth.getSession();if(session)showDashboard(session.user);
